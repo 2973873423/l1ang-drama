@@ -1,0 +1,85 @@
+{
+  "skill_name": "l1ang-drama",
+  "evals": [
+    {
+      "id": 1,
+      "name": "independent_clip_continuity",
+      "prompt": "读取合成输入文件第一集的库房段落，从“快到库房时”到“用铁锹柄别住门”。将其改成可分别提交给 Seedance 的模型执行版。每条视频独立生成，必须保留调查员退入墙角、交锋、搜查、拖人进库房和封门的因果动作。不要把全景、中景、特写塞进同一个生成单元。",
+      "expected_output": "A sequence of independent continuous-camera generation units with explicit previous-end/start/end/handoff states and all causal actions preserved.",
+      "files": [
+        "evals/files/synthetic_case_script.md"
+      ],
+      "expectations": [
+        "Includes a source-faithfulness map or explicit mapping to the source actions.",
+        "Preserves the move from the库房门口 into the墙角阴影 instead of teleporting the character.",
+        "Preserves dragging the unconscious man into the库房 and locking or blocking the door.",
+        "Each generation unit contains previous end state, start state, end state, and next handoff anchor.",
+        "Each execution prompt uses one continuous camera setup and avoids hidden wide-to-close-up edit chains.",
+        "Does not use 同上 in copy-ready model prompts."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "dialogue_runtime_conflict",
+      "prompt": "读取输入文件的第二集。用户要求成片总长84秒、每段独立生成，并希望保留审讯和院中交锋的短剧交流。请先做对白与时长预算，再给出可执行方案和模型执行版。不要未经说明就把对白改成“她拆解证据链”或“他说出台词”。",
+      "expected_output": "A duration audit that identifies the conflict, transparently sharpens/splits dialogue, and outputs exact short-drama exchanges with listener reactions.",
+      "files": [
+        "evals/files/synthetic_case_script.md"
+      ],
+      "expectations": [
+        "Calculates or estimates spoken dialogue duration before shot design.",
+        "Explicitly reports that the original dialogue cannot fit 84 seconds.",
+        "Shows what dialogue is preserved, sharpened, moved, or removed.",
+        "Keeps exact power-shifting dialogue rather than thematic summaries.",
+        "Each dialogue unit includes the speaker and the listener's visible reaction.",
+        "Every dialogue generation unit includes a unit-level duration calculation that actually fits.",
+        "Avoids turning the scene into mostly wind, footsteps, breathing, or silent atmosphere."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "reveal_and_prop_continuity_repair",
+      "prompt": "读取合成旧版分镜。修复巡检牌线索的展示顺序和跨镜连续性：本集结尾才首次清晰揭示背面的“K17”，此前不能提前看清；同时检查巡检牌、纸条、钥匙分别由谁拿着、藏在哪里，以及镜8到档案室之间缺少的转场。输出修复诊断和改写后的相关生成单元。",
+      "expected_output": "A reveal-order and prop-ledger repair with an explicit transition and no premature legible reveal.",
+      "files": [
+        "evals/files/synthetic_legacy_storyboard.md"
+      ],
+      "expectations": [
+        "Identifies that the old镜8 prematurely reveals the back code K17.",
+        "Keeps the token back occluded, reversed, or out of focus until the final reveal.",
+        "Tracks the inspection badge, note, and key ownership and storage state.",
+        "Adds a visible or explicit transition from the库房 area back to the档案室.",
+        "Uses the final reveal only once as new audience information."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "dialogue_first_short_drama",
+      "prompt": "把这个职场短剧片段改成4-6条可独立生成的视频单元：主管当众把项目专员做的方案说成自己的，散会后还笑着说“新人多学点，别太计较署名”。项目专员不能立刻撕破脸，但要用一句短台词让主管意识到她留了证据。要求人物有真实交流，不要做成只有眼神、纸张声和办公室环境音的氛围片。",
+      "expected_output": "Dialogue-led independent clips with a pressure-response-power-shift exchange, exact lines, visible listener reactions, and continuity states.",
+      "files": [],
+      "expectations": [
+        "Contains an exact supervisor pressure line and an exact protagonist counter-line.",
+        "Shows the listener's visible reaction to each important line.",
+        "The protagonist's line changes power by implying retained evidence.",
+        "Each unit has explicit start/end state and a handoff anchor.",
+        "Each dialogue unit shows a passing unit-level duration calculation and normally uses one speaker line.",
+        "Dialogue remains the dramatic event rather than being replaced by atmosphere."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "platform_script_regression",
+      "prompt": "直接写一集90秒都市悬疑短剧《凌晨回信》。主角发现失联同事的账号在凌晨两点发来“别报警”。使用平台格式剧本，必须有人物交流、开场钩子、权力或信息变化和结尾钩子。这里只写剧本，不要强制输出分镜。",
+      "expected_output": "A platform-formatted 90-second script that preserves the skill's story and script capabilities after the video-workflow refactor.",
+      "files": [],
+      "expectations": [
+        "Starts with the title and includes剧情简介 and人物小传.",
+        "Uses an episode marker, unique scene numbers, complete headings,人物 lines, triangle-led action, and formatted dialogue.",
+        "Contains actual character exchange rather than only OS, VO, or silent action.",
+        "Opens with the message or immediate pressure and ends with a necessary new reveal or forced choice.",
+        "Does not output the full storyboard template when only a script was requested."
+      ]
+    }
+  ]
+}

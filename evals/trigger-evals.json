@@ -1,0 +1,82 @@
+[
+  {
+    "query": "我有一份90秒女频复仇短剧大纲，帮我改成平台格式剧本，第一屏就要有公开羞辱，结尾留付费钩子。",
+    "should_trigger": true
+  },
+  {
+    "query": "把上传的第3集剧本转成能逐条提交给 Seedance 的视频单元，每条独立生成，重点检查人物位置和手里道具别跳。",
+    "should_trigger": true
+  },
+  {
+    "query": "这组分镜单独跑视频时很割裂，尤其是女主上一镜在门口、下一镜突然到了墙角，帮我修镜间衔接。",
+    "should_trigger": true
+  },
+  {
+    "query": "短剧对白是不是删得太狠了？请保留审讯中的权力交锋，并核算每条6秒视频能不能说完。",
+    "should_trigger": true
+  },
+  {
+    "query": "给这个都市悬疑短剧做角色锁定、道具状态表、首帧尾帧和模型执行提示词。",
+    "should_trigger": true
+  },
+  {
+    "query": "旧分镜提前露出了巡检牌背面的编号，请修复揭示顺序，并补上库房回档案室的转场。",
+    "should_trigger": true
+  },
+  {
+    "query": "从一句话概念开始策划一部60集竖屏短剧，需要人物小传、前10集目录和第1集剧本。",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我审一下这份漫剧视频提示词：同一个6秒镜头里写了全景、反打和特写，这样是否应该拆镜？",
+    "should_trigger": true
+  },
+  {
+    "query": "把职场抢功片段改成5条独立视频，必须有人物真实交流，女主用一句话暗示自己保留了版本记录。",
+    "should_trigger": true
+  },
+  {
+    "query": "我要生成古装短剧连续片段，请给每镜明确上一镜末帧、当前开场、结尾状态和下一镜交接锚点。",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我把这段现代言情小说润色得更细腻，保留散文式叙述，不要改成剧本。",
+    "should_trigger": false
+  },
+  {
+    "query": "这两句日常微信聊天有点生硬，帮我改自然一点，但不要改变原格式和信息。",
+    "should_trigger": false
+  },
+  {
+    "query": "分析《漫长的季节》的摄影风格和人物塑造，不需要创作短剧或生成视频。",
+    "should_trigger": false
+  },
+  {
+    "query": "给一张咖啡杯产品图写 Runway 广告视频提示词，镜头围绕杯子旋转一周。",
+    "should_trigger": false
+  },
+  {
+    "query": "把这份会议纪要总结成五条行动项，并标出负责人和截止日期。",
+    "should_trigger": false
+  },
+  {
+    "query": "为我的长篇科幻电影写三幕式故事梗概，目标片长120分钟，不是竖屏短剧。",
+    "should_trigger": false
+  },
+  {
+    "query": "检查这篇舞台剧剧本的错别字和标点，只做校对，不改剧情结构。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我做一个TikTok旅行vlog的分镜清单，主要是城市空镜，没有人物剧情。",
+    "should_trigger": false
+  },
+  {
+    "query": "把下面的对白翻译成英文，人物名和时间码保持不变，不需要润色或重写。",
+    "should_trigger": false
+  },
+  {
+    "query": "写一段ASMR助眠音频脚本，只有雨声、翻书声和呼吸引导，不需要人物冲突。",
+    "should_trigger": false
+  }
+]
