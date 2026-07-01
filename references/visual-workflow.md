@@ -132,10 +132,23 @@ Allowed:
 - restrained orbit;
 - rack focus within the same setup.
 
+Before writing the prompt, choose a camera intention:
+
+- `pressure`: compress space with a slow push-in, low shoulder-level angle, foreground obstruction, or tightening two-shot;
+- `reveal`: use lateral movement, tilt, hand-follow, or rack focus to expose one new fact;
+- `conceal`: keep the key detail blocked, reversed, soft, or cropped until the planned reveal;
+- `pursuit`: follow one moving subject while preserving screen direction;
+- `isolation`: pull back, hold wider negative space, or raise the angle after a relationship break;
+- `power-shift`: reframe from the dominant person toward the person gaining leverage;
+- `intimacy`: hold close enough for micro-reactions, with minimal movement.
+
+镜间变化策略：adjacent units should vary one visual axis at a time: distance, camera height, angle, foreground layer, subject relationship, motion pattern, or focus plane. Do not vary all of them at once. Keep spatial axis, screen direction, hand/prop state, and inherited body position stable unless the change is shown inside the unit.
+
 Camera wording should look like:
 
 ```text
 固定双人中景，摄影机沿桌边缓慢横移半米，始终保持两人同框。
+机位动机：主管施压但女主不退，横移让文件署名从前景压到两人之间。
 ```
 
 Do not encode edits as:

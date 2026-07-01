@@ -33,6 +33,8 @@ Short drama is not just plot compression. It is a fast emotional contract with t
 - **Duration arithmetic**: ~4 spoken characters/second + 0.5s listener reaction — every unit passes a machine-checkable timing formula
 - **Continuity engineering**: verbatim state inheritance between units (`结束状态：` is copy-pasted into the next unit's `继承：`), prop ledgers, reveal-order control
 - **Seedance-compatible prompts**: copy-ready execution prompts with character reference IDs, costume versions, first/last-frame handoffs, and unit-specific negative constraints
+- **Markdown document delivery**: every response is packaged as a complete `.md` deliverable with a checklist, copy-ready blocks, and QA status
+- **Seedance 2.0 copy blocks**: prompts include assets, aspect ratio, first frame, subject action, camera movement, audio/dialogue, last frame, and unit-specific constraints
 
 ### Quality Assurance
 
@@ -117,6 +119,7 @@ python -m unittest discover -s tests -v
 | `vague_dialogue` | high | Key lines replaced by summaries like "她说出台词" or "两人交谈" |
 | `duration_overflow` | high | Dialogue cannot physically fit the stated unit duration |
 | `duration_declaration_mismatch` | high | Header, budget table, and timing formula disagree on duration |
+| `duration_formula_mismatch` | high | Timing arithmetic is internally inconsistent, such as `N字/4` or speech + action totals being wrong |
 | `dialogue_count_mismatch` | high | Character count in formula doesn't match actual spoken text |
 | `state_not_verbatim` | high | Inherited state is paraphrased, not copied verbatim from the previous unit |
 | `missing_section` | high | Required structural section is absent |
@@ -133,6 +136,8 @@ Plus 7 additional structural checks: `budget_dialogue_count_mismatch`, `duration
 **Verbatim over paraphrase.** State inheritance between video units is treated as a copy-paste contract, not a rewriting exercise. Even harmless-looking edits like adding "仍" or removing a hand detail fail the inheritance check.
 
 **One camera, one event, one speaker.** Each generation unit is independently renderable. Multi-shot sequences are explicitly split into `镜7A / 7B / 7C` sub-units with their own state chains.
+
+**Motivated camera, not default camera.** Each unit chooses a camera intention such as pressure, reveal, concealment, pursuit, isolation, power shift, or intimacy. Adjacent units vary one visual axis at a time while preserving continuity.
 
 **Silence is earned.** Silence only counts as a dramatic event when it constitutes refusal, concealment, intimidation, rupture, or a delayed answer. Atmosphere is not a substitute for character exchange.
 

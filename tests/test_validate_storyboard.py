@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import sys
 import unittest
 from pathlib import Path
 
-from scripts.validate_storyboard import audit
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+from validate_storyboard import audit  # noqa: E402
 
 
 def compact_document(
@@ -143,6 +148,21 @@ class ValidateStoryboardTests(unittest.TestCase):
         result = audit(compact_document(duration=5, formula_total=6))
         self.assertIn("duration_formula_failure", {issue["code"] for issue in result["issues"]})
 
+    def test_formula_arithmetic_must_be_recomputed(self) -> None:
+        result = audit(
+            compact_document(
+                duration=5,
+                budget_chars=11,
+                formula_chars=11,
+                unit_type="DIALOGUE",
+                dialogue='A:"abcdefghijk"',
+            ).replace(
+                "11字/4=0s + 4s动作 = 4s <= 5s PASS",
+                "11字/4=2s + 0.5s反应 = 2.5s <= 5s PASS",
+            )
+        )
+        self.assertIn("duration_formula_mismatch", {issue["code"] for issue in result["issues"]})
+
     def test_compact_state_inheritance_must_be_verbatim(self) -> None:
         first = compact_document(end_state="人物站在桌边，右手握着文件。")
         second = compact_document(inherited="人物站在桌边，右手空着。").replace(
@@ -175,6 +195,29 @@ class ValidateStoryboardTests(unittest.TestCase):
         section = examples.split("## Example 3:", 1)[1]
         result = audit(section)
         self.assertTrue(result["summary"]["passed"], result["issues"])
+
+    def test_camera_guidance_keeps_movement_motivated(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        template = (root / "references" / "storyboard-shot-template.md").read_text(encoding="utf-8")
+        workflow = (root / "references" / "visual-workflow.md").read_text(encoding="utf-8")
+        self.assertIn("机位动机", template)
+        self.assertIn("镜间变化策略", workflow)
+
+    def test_skill_requires_complete_markdown_document_delivery(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        skill = (root / "SKILL.md").read_text(encoding="utf-8")
+        templates = (root / "references" / "templates.md").read_text(encoding="utf-8")
+        self.assertIn("Markdown Document Delivery", skill)
+        self.assertIn("完整 `.md` 文档", skill)
+        self.assertIn("交付清单", templates)
+
+    def test_seedance_prompt_template_is_copy_ready(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        seedance = (root / "references" / "seedance-2.md").read_text(encoding="utf-8")
+        template = (root / "references" / "storyboard-shot-template.md").read_text(encoding="utf-8")
+        for phrase in ["客户可直接复制", "主体动作", "镜头运动", "音频与对白", "首尾帧"]:
+            self.assertIn(phrase, seedance)
+        self.assertIn("Seedance 2.0 可复制提示词", template)
 
 
 if __name__ == "__main__":

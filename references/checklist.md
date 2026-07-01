@@ -52,6 +52,7 @@ Use this before final delivery or when diagnosing a weak output.
 
 - [ ] Each shot has one main executor.
 - [ ] Each shot has one main visual event.
+- [ ] Each shot has a motivated camera intention: pressure, reveal, concealment, pursuit, isolation, power shift, or intimacy.
 - [ ] Each independent generation unit uses one continuous camera setup unless multi-shot generation is explicitly justified.
 - [ ] A unit does not hide edits such as wide -> reverse -> overhead -> macro.
 - [ ] The unit contains no more than 2-4 visible beats by default.
@@ -88,6 +89,7 @@ Use this before final delivery or when diagnosing a weak output.
 - [ ] Hand occupancy and prop ownership/location match.
 - [ ] Costume, hair, injury, dirt, wetness, and environment state match.
 - [ ] Doors, windows, furniture, and clue orientation remain consistent.
+- [ ] Adjacent shots vary one visual axis at a time: distance, height, angle, foreground layer, subject relationship, motion pattern, or focus plane.
 - [ ] Adjacent shots avoid weak 景别 jumps unless motivated.
 - [ ] Adjacent shots of the same subject change camera angle by 30-180 degrees.
 - [ ] Screen direction is preserved or intentionally changed.

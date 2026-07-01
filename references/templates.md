@@ -2,6 +2,38 @@
 
 Use these templates when the user asks for a structured output or when consistency matters.
 
+## Markdown Document Delivery
+
+Every delivery should be written as one complete `.md` document. Use this shell when no more specific structure is required:
+
+```markdown
+# [项目名或交付标题]
+
+## 交付清单
+
+- 交付范围:
+- 目标用途:
+- 默认假设:
+- 可直接复制使用的内容:
+- 需要人工确认或后续试跑的风险:
+
+## 正文
+
+[完整剧本、分镜、提示词、设定、诊断或制作包内容。不要只写摘要。]
+
+## 可复制内容区
+
+[客户要粘贴到平台、视频模型、绘图模型或拍摄执行表中的最终内容。]
+
+## 自检
+
+- 格式:
+- 戏剧功能:
+- 连续性:
+- 时长:
+- 视频生成稳定性:
+```
+
 ## 创作设定卡
 
 ```markdown

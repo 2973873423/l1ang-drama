@@ -31,7 +31,8 @@ Use this by default when the user wants prompts to copy into a video model.
 [Example: 17字/4=4.25s + 1.25s反应 = 5.5s <= 6s PASS.]
 
 **【连续机位动作】**
-[One continuous setup and 2-4 beats. No cuts, reverse shots, or shot-size arrows.]
+机位动机：[pressure / reveal / conceal / pursuit / isolation / power-shift / intimacy; pick one and tie it to the dramatic change.]
+运动设计：[One continuous setup and 2-4 beats. Specify shot size, angle/height, screen direction, subject blocking, camera move, and focus shift. No cuts, reverse shots, or shot-size arrows.]
 
 **【结束状态/交接】**
 结束状态：[Exact reusable physical state.]
@@ -41,7 +42,18 @@ Use this by default when the user wants prompts to copy into a video model.
 [Two short sentences, not two full duplicate prompts.]
 
 **【Seedance执行提示词】**
-[Copy-ready prompt with references, inherited opening, exact dialogue, listener reaction, continuous camera, and final state.]
+Seedance 2.0 可复制提示词：
+```text
+【Seedance 2.0 可复制提示词｜镜N｜6秒｜DIALOGUE】
+参考资产：[角色、服装、场景、道具、上一镜尾帧 ID]
+画幅与时长：[竖屏9:16 / 横屏16:9，6秒，写实/风格]
+首帧：[继承状态与开场构图]
+主体动作：[2-4个可见动作，按发生顺序]
+镜头运动：[一个连续机位，写景别、角度/高度、移动方式、速度、跟随对象、焦点变化]
+音频与对白：[环境声/动作声；准确台词；说话方式；听者反应]
+尾帧：[可被下一镜复制的结束状态]
+负面约束：[3-6个本镜风险]
+```
 
 **【负面约束】**
 [3-6 unit-specific risks.]
@@ -80,6 +92,20 @@ For long dialogue:
 ```
 
 More units do not make the drama slower when every unit moves power or information.
+
+## Camera Interest
+
+Avoid defaulting every unit to “固定中景”. Choose a motivated camera relation:
+
+- pressure: slow push-in, low shoulder-level angle, foreground obstruction, or narrowing two-shot;
+- reveal: lateral move, tilt, rack focus, or hand/prop-led follow that exposes exactly one new fact;
+- conceal: over-shoulder, partial crop, shallow focus, back side of prop, or blocked line of sight;
+- pursuit: handheld or restrained follow, keeping screen direction consistent;
+- isolation: wider negative space, high angle, or pull-back after a line lands;
+- power-shift: start favoring the dominant person, then drift/reframe toward the person gaining control;
+- intimacy: close two-shot, small arc, or locked camera that lets micro-reactions carry the beat.
+
+Adjacent units should vary at least one of distance, height, angle, foreground layer, subject relationship, or motion pattern, while preserving axis, screen direction, and inherited state.
 
 ## Declaration Consistency
 

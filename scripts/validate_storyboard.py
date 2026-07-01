@@ -78,6 +78,14 @@ UNQUOTED_VOICE_LINE_RE = re.compile(
 TABLE_RE = re.compile(
     r"(?m)(^\|[^\n]+\|\s*\n^\|[^\n]+\|\s*\n(?:^\|[^\n]+\|\s*(?:\n|$))+)"
 )
+FORMULA_RE = re.compile(
+    r"(?P<chars>\d+)\s*字\s*/\s*4\s*=\s*"
+    r"(?P<speech>\d+(?:\.\d+)?)\s*(?:秒|s)\s*\+\s*"
+    r"(?P<action>\d+(?:\.\d+)?)\s*(?:秒|s)(?P<label>[^=]*)=\s*"
+    r"(?P<total>\d+(?:\.\d+)?)\s*(?:秒|s)?\s*"
+    r"(?P<op><=|≤)\s*(?P<limit>\d+(?:\.\d+)?)\s*(?:秒|s)",
+    re.I,
+)
 
 
 def parse_duration_seconds(raw: str) -> float | None:
@@ -190,6 +198,17 @@ def extract_labeled_line(section: str, label: str) -> str | None:
 
 
 def parse_formula(section: str) -> dict:
+    formula = FORMULA_RE.search(section)
+    if formula:
+        return {
+            "limit_seconds": float(formula.group("limit")),
+            "total_seconds": float(formula.group("total")),
+            "dialogue_chars": int(formula.group("chars")),
+            "speech_seconds": float(formula.group("speech")),
+            "action_seconds": float(formula.group("action")),
+            "claims_pass": "PASS" in section.upper(),
+        }
+
     limit_match = re.search(r"(?:<=|≤)\s*(\d+(?:\.\d+)?)\s*(?:秒|s)", section, re.I)
     total_match = re.search(
         r"=\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*(?:<=|≤)",
@@ -201,6 +220,8 @@ def parse_formula(section: str) -> dict:
         "limit_seconds": float(limit_match.group(1)) if limit_match else None,
         "total_seconds": float(total_match.group(1)) if total_match else None,
         "dialogue_chars": int(chars_match.group(1)) if chars_match else None,
+        "speech_seconds": None,
+        "action_seconds": None,
         "claims_pass": "PASS" in section.upper(),
     }
 
@@ -339,6 +360,36 @@ def audit(text: str) -> dict:
                 shot_id,
                 "duration_formula_failure",
                 f"最低所需{formula['total_seconds']:g}秒，超过声明上限{formula['limit_seconds']:g}秒。",
+            )
+
+        if (
+            formula["dialogue_chars"] is not None
+            and formula["speech_seconds"] is not None
+            and abs(formula["speech_seconds"] - formula["dialogue_chars"] / 4.0) > 0.01
+        ):
+            add_issue(
+                issues,
+                "high",
+                shot_id,
+                "duration_formula_mismatch",
+                f"{formula['dialogue_chars']}字/4 应为{formula['dialogue_chars'] / 4.0:g}秒，"
+                f"但算式写{formula['speech_seconds']:g}秒。",
+            )
+
+        if (
+            formula["speech_seconds"] is not None
+            and formula["action_seconds"] is not None
+            and formula["total_seconds"] is not None
+            and abs(formula["total_seconds"] - (formula["speech_seconds"] + formula["action_seconds"])) > 0.01
+        ):
+            add_issue(
+                issues,
+                "high",
+                shot_id,
+                "duration_formula_mismatch",
+                f"语音{formula['speech_seconds']:g}秒 + 动作/反应{formula['action_seconds']:g}秒 "
+                f"应为{formula['speech_seconds'] + formula['action_seconds']:g}秒，"
+                f"但算式写{formula['total_seconds']:g}秒。",
             )
 
         if duration is not None and dialogue_chars:
