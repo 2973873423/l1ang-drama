@@ -22,6 +22,7 @@ If information is missing, create a minimum viable setting card and label assump
 Output:
 
 - 一句话概念
+- 核心戏剧动作: 角色目标 -> 阻碍 -> 结果
 - 核心卖点
 - 世界观 or situation setup
 - 主线冲突
@@ -35,6 +36,14 @@ Good short-drama concepts create a clear emotional transaction: the viewer knows
 
 Name the `核心观看承诺` explicitly. Examples: 看她如何把被抢走的功劳拿回来, 看他如何用现代格斗打穿江湖赔率, 看重生女主如何在订婚宴反杀前世骗局, 看两个被系统压榨的人能不能保住彼此.
 
+The `核心戏剧动作` is the smallest story proof. It must contain:
+
+- a visible goal someone is pursuing now;
+- a direct obstacle, person, rule, deadline, debt, secret, or cost pushing back;
+- a result that changes power, information, relationship, choice, or consequence.
+
+If a scene can only be summarized as mood, backstory, worldbuilding, or "they talk", it is not ready. Rewrite it until the goal, obstacle, and result can be seen or heard.
+
 ### 3. 角色设计
 
 Each major character should carry plot pressure:
@@ -45,6 +54,12 @@ Each major character should carry plot pressure:
 - love interest: creates emotional reward or contradiction.
 - system character: boss, family elder, CEO, school authority, underworld leader, sect master, algorithm, or institution.
 
+Scale character depth to scope:
+
+- one scene or one episode: desire, pressure, contradiction, visible behavior lock;
+- 3-10 episodes: add Want, Need, Lie, and a planned reversal point;
+- long serial or batch outline: read `references/serial-workflow.md`.
+
 角色提示词 must support visual consistency. Include stable costume, hair, face temperament, key props, and background style.
 
 For realistic genres, show system pressure through visible objects or rituals: contracts, group chats, meeting rooms, rankings, medical bills, family tables, marriage documents, tournament rules, household rules, or public announcements.
@@ -54,11 +69,14 @@ For realistic genres, show system pressure through visible objects or rituals: c
 Each episode needs:
 
 - one core event
+- one core dramatic action: goal -> obstacle -> result
 - one emotional beat
 - one decision, reveal, reversal, or consequence
 - one hook
 
 Avoid episodes that only explain background. If exposition is necessary, attach it to pressure: confrontation, deadline, accusation, mistake, temptation, or public embarrassment.
+
+For multi-episode outlines, batch writing, or long serial tracking, read `references/serial-workflow.md` after this file.
 
 ### 5. 单集剧本
 
@@ -85,6 +103,7 @@ Use the platform-formatted shootable structure by default:
 Rules:
 
 - Start with conflict, suspense, contrast, or humiliation.
+- Every scene should have a micro dramatic action: goal -> obstacle -> result.
 - Dialogue should be short, playable, and edged with subtext.
 - Short dialogue does not mean sparse dialogue. A confrontation, romance beat, interrogation, negotiation, or family conflict needs visible exchange.
 - Action descriptions should be visible and shootable.
@@ -101,8 +120,40 @@ Rules:
 - `画外音：...` is acceptable when the voice has no visible speaker.
 - Use paired `【闪回】` and `【闪出】` for flashbacks, dreams, or memory inserts.
 - Use `△画面切换：快剪蒙太奇...` for montage or rapid passage-of-time transitions.
-- For a long series, draft the first 1-3 episodes（前3集）one by one to lock tone and format before batch-writing（批量/分批写作）later episodes.
 - If the user asks for SFX or 音效 in platform scripts, encode it as a `△` action/sound line or `画外音：...` when the speaker is not visible, rather than adding a mandatory extra field that breaks the platform format.
+
+### 6. 粗分镜体检
+
+Use this only when a script is about to move into asset creation, storyboard conversion, or video prompts. Do not run it for a script-only delivery unless the user asks for diagnosis.
+
+This is not a full storyboard. Output one compact `关键画面表` that compresses the script into representative visual moments:
+
+| 序号 | 关键画面 | 人物/地点 | 戏剧功能 | 风险 |
+|---|---|---|---|---|
+
+Check only the issues that affect downstream production:
+
+- whether the opening image already has pressure, contrast, danger, shame, or an unresolved question;
+- whether the middle keeps changing action, information, power, emotion, or choice instead of only explaining setting;
+- whether the number of visible roles, locations, rules, or factions may feel crowded for the target duration;
+- whether the ending image leaves a next-step problem.
+
+When the next step is assets, storyboard conversion, or video prompts, also output `关键帧验证提示词`: 3-5 still-image prompts the user can generate to test whether the opening pressure, middle progression, visual density, reveal, and ending hook are visually legible. Use still frames only, not video prompts or shot chains.
+
+```markdown
+| 图 | 对应画面 | 验证目的 | 生图提示词 | 负面约束 |
+|---|---|---|---|---|
+```
+
+Each validation prompt should include character/costume locks, location, prop state, composition/camera angle, light/color, and the one dramatic pressure being tested. Do not include multiple cuts, full scene action, hidden reveals, or exact readable text unless a reference asset exists.
+
+ponytail: limit this to 3-5 representative stills; if the user needs per-shot visual QA, upgrade later to the `单镜静帧/首帧图提示词` table in `references/templates.md`.
+
+End with one of three conclusions:
+
+- `可继续`: proceed to assets, storyboard, or video prompts.
+- `可继续但有风险`: continue the requested delivery, but list 1-3 minimal script changes that would reduce risk.
+- `建议先改剧本`: the core conflict is unclear or the opening lacks a viewing promise. If the user requested an all-in-one output, still continue, but mark the risk clearly in the QA/risk section.
 
 ## Confirmation Policy
 
@@ -113,7 +164,8 @@ From-zero creation should pause after major stages:
 3. character design
 4. episode outline
 5. sample episode script
-6. video storyboard package
+6. rough visual triage only when moving into assets/storyboards/video prompts
+7. video storyboard package
 
 If the user asks for a direct output, do not stop for unnecessary confirmation.
 

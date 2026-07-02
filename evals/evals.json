@@ -80,6 +80,22 @@
         "Opens with the message or immediate pressure and ends with a necessary new reveal or forced choice.",
         "Does not output the full storyboard template when only a script was requested."
       ]
+    },
+    {
+      "id": 6,
+      "name": "validator_edge_regression",
+      "prompt": "读取合成边界分镜。请诊断并修复校验问题：保留“台词后接动作”的准确对白计数，保留无引号平台对白的时长校验，修复隐藏剪辑同义词造成的单元不可独立生成问题。输出修复诊断和改写后的相关生成单元。",
+      "expected_output": "A repaired storyboard that counts dialogue correctly and removes hidden edit synonyms from continuous-camera units.",
+      "files": [
+        "evals/files/synthetic_validator_edge_storyboard.md"
+      ],
+      "expectations": [
+        "Counts only the quoted spoken line before the action tail in镜1.",
+        "Counts the unquoted platform-format dialogue in镜2.",
+        "Identifies剪到特写 or equivalent wording as a hidden edit in镜3.",
+        "Rewrites镜3 as one continuous camera unit or splits it into independent units.",
+        "Does not flag negated constraints such as不要反打 or不切换 as hidden edits."
+      ]
     }
   ]
 }

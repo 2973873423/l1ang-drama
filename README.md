@@ -26,6 +26,8 @@ Short drama is not just plot compression. It is a fast emotional contract with t
 - **Commercial drama craft**: hook design, character pressure modeling, system-pressure storytelling (KPI, debt, contracts, family hierarchy), dialogue that shifts power/information/relationships
 - **Platform-formatted scripts**: proper Chinese script structure — `《剧名》`, `剧情简介`, `人物小传`, scene headings, `△` action lines, `OS/VO`, paired `【闪回】/【闪出】`
 - **Episode architecture**: each episode guarantees a decision, reveal, reversal, or consequence — no background-only episodes
+- **Serial control**: long outlines track core dramatic action, dual rhythm, arc budget, seeds/callbacks, public information, and memory snapshots
+- **Rough visual triage**: key-frame still prompts let creators image-test opening pressure, middle progression, density, reveals, and hooks before full storyboard work
 
 ### Script-to-Video Conversion
 
@@ -56,6 +58,7 @@ Diagnose and fix existing storyboards: premature reveals, spatial discontinuity,
 | Concept | Setting card, story proposal | `references/story-workflow.md` |
 | Characters | Character bibles with pressure sources | `references/commercial-drama-polish.md` |
 | Episodes | Episode outline with hooks | `references/story-workflow.md` |
+| Serial | Multi-episode control board, rhythm, memory snapshots | `references/serial-workflow.md` |
 | Script | Platform-formatted shootable script | `references/templates.md` |
 | Storyboard | Compact generation units with timing | `references/visual-workflow.md` |
 | Video Prompts | Seedance-ready execution prompts | `references/seedance-2.md` |
@@ -154,12 +157,14 @@ l1ang-drama/
 │   ├── trigger-evals.json                # 20 trigger boundary tests
 │   └── files/
 │       ├── synthetic_case_script.md      # Synthetic test fixture
-│       └── synthetic_legacy_storyboard.md
+│       ├── synthetic_legacy_storyboard.md
+│       └── synthetic_validator_edge_storyboard.md
 ├── references/
 │   ├── checklist.md                      # Final QA checklist
 │   ├── commercial-drama-polish.md        # Hook design, pressure, dialogue craft
 │   ├── examples.md                       # Synthetic worked examples
 │   ├── seedance-2.md                     # Seedance model execution guide
+│   ├── serial-workflow.md                # Multi-episode control and memory snapshots
 │   ├── story-workflow.md                 # Story/character/episode workflow
 │   ├── storyboard-shot-template.md       # Generation unit templates
 │   ├── style-profiles.md                 # 6 visual style presets
@@ -188,7 +193,7 @@ Six built-in profiles, each specifying camera, lighting, color, performance scal
 
 ## Evaluation
 
-- **5 broad eval scenarios** covering independent clip continuity, dialogue runtime conflict, reveal-order repair, dialogue-first production, and platform script regression
+- **6 broad eval scenarios** covering independent clip continuity, dialogue runtime conflict, reveal-order repair, dialogue-first production, platform script regression, and validator edge regressions
 - **20 trigger boundary tests** (10 should-trigger, 10 should-not-trigger) to prevent scope creep into fiction, translation, or non-narrative tasks
 - All evals use synthetic fixtures — no real client, project, or personal data
 
@@ -198,4 +203,6 @@ This skill follows a structured iteration process. Changes should be validated a
 
 ## License
 
-MIT
+Source-available for noncommercial use under the PolyForm Noncommercial License 1.0.0.
+
+Commercial use requires prior written permission from the copyright holder. See `LICENSE`.

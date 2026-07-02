@@ -59,7 +59,14 @@ VAGUE_DIALOGUE = [
 HIDDEN_EDIT_PATTERNS = [
     r"(?:远景|全景|中景|近景|特写)\s*(?:→|->|转|切|/|／)\s*(?:远景|全景|中景|近景|特写)",
     r"反打",
+    r"反拍",
+    r"对切",
     r"切到",
+    r"切换到",
+    r"剪到",
+    r"转到",
+    r"切[成为]",
+    r"镜头切",
     r"再切",
     r"快剪",
     r"伪一镜",
@@ -69,11 +76,18 @@ HIDDEN_EDIT_PATTERNS = [
 SECTION_RE = re.compile(r"\*\*【([^】]+)】\*\*\s*(.*?)(?=\n\*\*【|\Z)", re.S)
 SHOT_RE = re.compile(r"(?m)^#{2,3}\s+(镜[^\n|]+)\s*\|\s*([^|\n]+)\|\s*([^\n]+)\n")
 SPOKEN_QUOTED_LINE_RE = re.compile(
-    r"^\s*[-*]?\s*(?!△)([^：:\n]{1,50})[：:]\s*[“\"「]([^”\"」\n]+)[”\"」]\s*$"
+    r"^\s*[-*]?\s*(?!△)([^：:\n]{1,50})[：:]\s*[“\"「]([^”\"」\n]+)[”\"」]"
 )
 UNQUOTED_VOICE_LINE_RE = re.compile(
     r"^\s*[-*]?\s*([^：:\n]*(?:OS|VO|O\.S\.|V\.O\.)[^：:\n]*)[：:]\s*(.+)$",
     re.I,
+)
+PLATFORM_DIALOGUE_LINE_RE = re.compile(r"^\s*[-*]?\s*(?!△)([^：:\n]{1,50})[：:]\s*(.+)$")
+NO_DIALOGUE_RE = re.compile(r"^(?:无|无台词|沉默|不说话)(?:[。；;，,、\s]|$)")
+NEGATED_HIDDEN_EDIT_RE = re.compile(
+    r"(?:不|勿|无|别|非|未|不要|不能|禁止|避免|拒绝|严禁|不得|不可|没有|杜绝)\s*"
+    r"(?:使用|出现|采用|进行|发生|包含|加入|做|有)?\s*"
+    r"(?:切换到|切到|剪到|转到|切[成为]|镜头切|再切|快剪|反打|反拍|对切)"
 )
 TABLE_RE = re.compile(
     r"(?m)(^\|[^\n]+\|\s*\n^\|[^\n]+\|\s*\n(?:^\|[^\n]+\|\s*(?:\n|$))+)"
@@ -111,6 +125,7 @@ def count_dialogue_characters(section: str) -> int:
     for line in section.splitlines():
         if line.lstrip().startswith("△"):
             continue
+        line = line.strip()
         quoted = SPOKEN_QUOTED_LINE_RE.match(line)
         if quoted:
             total += count_spoken_characters(quoted.group(2))
@@ -118,7 +133,24 @@ def count_dialogue_characters(section: str) -> int:
         voice = UNQUOTED_VOICE_LINE_RE.match(line)
         if voice:
             total += count_spoken_characters(voice.group(2))
+            continue
+        platform = PLATFORM_DIALOGUE_LINE_RE.match(line)
+        if platform:
+            spoken = platform.group(2).split("△", 1)[0].strip()
+            if NO_DIALOGUE_RE.match(spoken):
+                continue
+            total += count_spoken_characters(spoken)
     return total
+
+
+def has_hidden_edit(text: str) -> str | None:
+    for pattern in HIDDEN_EDIT_PATTERNS:
+        for match in re.finditer(pattern, text):
+            prefix = text[max(0, match.start() - 8) : match.end()]
+            if NEGATED_HIDDEN_EDIT_RE.search(prefix):
+                continue
+            return pattern
+    return None
 
 
 def normalize_whitespace(text: str) -> str:
@@ -271,10 +303,9 @@ def audit(text: str) -> dict:
                 sections.get("Seedance执行提示词", ""),
             ]
         )
-        for pattern in HIDDEN_EDIT_PATTERNS:
-            if re.search(pattern, combined_camera):
-                add_issue(issues, "high", shot_id, "hidden_edit", f"单一生成单元疑似包含剪辑：`{pattern}`。")
-                break
+        hidden_edit_pattern = has_hidden_edit(combined_camera)
+        if hidden_edit_pattern:
+            add_issue(issues, "high", shot_id, "hidden_edit", f"单一生成单元疑似包含剪辑：`{hidden_edit_pattern}`。")
 
         if compact:
             unit_type = header_tail.rsplit("|", 1)[-1].strip()

@@ -18,6 +18,8 @@ Prepare reusable references before shot prompts:
 - optional voice reference when dialogue/audio generation is expected.
 - target specs: aspect ratio, duration, realism/style, language, and whether native audio/dialogue is expected.
 
+Before writing copy-ready prompts, run a quick asset gap check. Missing repeated character, costume, location, prop, exact-text, or previous-last-frame references should be named in a `缺失资产回查` note instead of silently hidden inside text prompts. Continue without extra assets only when the missing reference is local to one simple unit and does not control identity, continuity, exact text, or a planned reveal.
+
 Label references consistently, for example:
 
 ```text

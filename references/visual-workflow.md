@@ -58,7 +58,26 @@ Create one ledger per scene or sequence:
 
 Also define the spatial axis and screen directions.
 
-## 4. Break Into Generation Units
+## 4. Asset Readiness Gate
+
+Before breaking a scene into generation units, check whether the planned shots have enough stable references to be independently generated.
+
+Create or request only the assets that the selected scene truly needs:
+
+- character identity and costume versions for every recurring visible role;
+- injury, dirt, wetness, disguise, or transformation states that persist across units;
+- location establishing image, spatial card, or simple plan for scenes where blocking matters;
+- important props, documents, signs, weapons, vehicles, or screens, especially when they cross multiple units;
+- previous last-frame references for continuity-critical handoffs.
+
+Do not require a full production bible for every small task. If a missing asset affects only one simple shot, mark it as a text-only risk and continue. If it affects identity, repeated props, exact text, spatial blocking, or a major reveal, stop and add a `缺失资产回查` note before writing prompts.
+
+Use this compact table when useful:
+
+| Needed asset | Why it matters | Existing reference | Gap | Action |
+|---|---|---|---|---|
+
+## 5. Break Into Generation Units
 
 A generation unit should be independently renderable.
 
@@ -72,7 +91,7 @@ Use these types:
 
 Do not combine multiple types when doing so creates hidden edits or state jumps.
 
-## 5. Start And End State
+## 6. Start And End State
 
 In compact units, use labeled lines:
 
@@ -101,7 +120,7 @@ Continuity passes only when:
 - costume/injury/environment states match;
 - any difference is shown inside the unit.
 
-## 6. Character Exchange
+## 7. Character Exchange
 
 For dialogue-driven short drama, design around:
 
@@ -119,7 +138,7 @@ Use silence only as:
 - emotional rupture;
 - delayed answer.
 
-## 7. Camera
+## 8. Camera
 
 Use one continuous setup per independent unit by default.
 
@@ -167,7 +186,7 @@ Split when the description requires:
 - wide plus macro without a motivated continuous move;
 - several different times or locations.
 
-## 8. Handoff Anchors
+## 9. Handoff Anchors
 
 Connect units through one or more anchors:
 
@@ -181,7 +200,7 @@ Connect units through one or more anchors:
 
 The handoff must state what the next unit starts from.
 
-## 9. Reveal Control
+## 10. Reveal Control
 
 Track what the audience already knows.
 
@@ -194,13 +213,14 @@ Before the planned reveal:
 
 After the reveal, do not present the same information as new unless the dramatic meaning changes.
 
-## 10. Delivery
+## 11. Delivery
 
 Provide:
 
 1. runtime/dialogue budget;
 2. source-faithfulness map only for complex conversions or repairs;
-3. global asset and state cards;
-4. either compact model prompts or director-detail units, not both by default;
-5. first/last-frame handoff;
-6. unresolved QA findings only.
+3. asset readiness gate only when missing references could change generation reliability;
+4. global asset and state cards;
+5. either compact model prompts or director-detail units, not both by default;
+6. first/last-frame handoff;
+7. unresolved QA findings only.

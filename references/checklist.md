@@ -6,9 +6,11 @@ Use this before final delivery or when diagnosing a weak output.
 
 - [ ] The opening creates conflict, suspense, contrast, shame, desire, danger, or reversal quickly.
 - [ ] The first episode makes a clear viewing promise: injustice to reverse, secret to reveal, romance to earn, revenge to complete, or status gap to cross.
+- [ ] Every episode or scene has a visible `核心戏剧动作`: goal -> obstacle -> result.
 - [ ] The protagonist has a clear desire, wound, and practical obstacle.
 - [ ] The antagonist or pressure source has understandable motivation.
 - [ ] Each episode changes power, information, emotion, or decision state.
+- [ ] Batch outlines mark both `情节节奏` and `情感节奏`, with enough variation across episodes.
 - [ ] Dialogue is short, playable, and not overloaded with explanation.
 - [ ] Dialogue-driven scenes contain actual pressure-response exchanges rather than only gestures and atmosphere.
 - [ ] Key power-shift, identity-reveal, relationship,爽点, and hook lines are preserved exactly or intentionally sharpened.
@@ -23,6 +25,15 @@ Use this before final delivery or when diagnosing a weak output.
 - [ ] The story shows system pressure through rules, contracts, meetings, messages, rankings, family rituals, debt, or authority structures.
 - [ ] Dialogue has edge or subtext; flat explanation is replaced by action, silence, prop pressure, or public stakes.
 - [ ] The ending adds a new cost, reveal, relationship shift, or forced choice.
+
+## Serial Control
+
+- [ ] Long serial or batch-writing tasks include a control board before full episode scripts.
+- [ ] The control board tracks `核心戏剧动作`, `情节节奏`, `情感节奏`, arc budget, information/reveal, and hooks per episode.
+- [ ] Character change is paced; early episodes pressure the character without spending the whole arc too soon.
+- [ ] Seeds and callbacks are registered, not left as loose clever details.
+- [ ] A `记忆快照` is updated after each completed episode or after 5-6 scenes in a long episode when continuation matters.
+- [ ] New episodes start from the latest character, relationship, clue, and public-information state.
 
 ## Platform Script Format
 
@@ -47,6 +58,15 @@ Use this before final delivery or when diagnosing a weak output.
 - [ ] Character prompts are front-facing full-body standing prompts unless the user requests otherwise.
 - [ ] Important costume, hair, prop, injury, or transformation states are versioned.
 - [ ] Relationship function is clear: ally, rival, pressure source, temptation, mirror, system, or love interest.
+
+## Rough Storyboard Triage
+
+- [ ] Rough triage is used only when a script moves into assets, storyboard conversion, or video prompts, not for ordinary script-only delivery.
+- [ ] The `关键画面表` identifies opening pressure, middle progression, density risk, and ending hook.
+- [ ] Visual-production triage includes 3-5 `关键帧验证提示词` that can be generated as still images.
+- [ ] Each validation prompt tests one representative moment, not a full video action chain or hidden edit.
+- [ ] The conclusion is one of `可继续`, `可继续但有风险`, or `建议先改剧本`.
+- [ ] Risky scripts may still continue when the user requested an all-in-one output, but the risk is clearly surfaced.
 
 ## Storyboard Architecture
 
@@ -109,6 +129,7 @@ Use this before final delivery or when diagnosing a weak output.
 
 - [ ] Character locks are repeated per shot.
 - [ ] Global asset references use stable IDs and versions.
+- [ ] Missing repeated character, costume, location, prop, exact-text, or previous-last-frame references are surfaced as `缺失资产回查` instead of hidden in the prompt.
 - [ ] Negative constraints target likely generation failures and do not repeat the full global ban list.
 - [ ] No unwanted text, subtitles, title cards, logos, or watermarks.
 - [ ] Style terms remain consistent across shots.
@@ -126,6 +147,7 @@ Use this before final delivery or when diagnosing a weak output.
 ## Image Prompt Extraction
 
 - [ ] One still/freeze-frame prompt is extracted per requested shot.
+- [ ] Rough triage prompts cover only opening, middle, density/reveal, and ending-hook validation unless per-shot QA is requested.
 - [ ] Image prompts use the representative moment, not the entire video action chain.
 - [ ] Character locks, costume, props, and scene state remain consistent with the storyboard.
 - [ ] Each image prompt includes composition/camera, light/color, and negative constraints.
